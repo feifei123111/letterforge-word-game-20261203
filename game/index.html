@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letterforge — the 90-second word forge</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="hud-top">
+    <div class="brand">
+      <div class="brand-mark">LF</div>
+      <div class="brand-text">
+        <h1>LETTERFORGE</h1>
+        <p>the 90-second word forge</p>
+      </div>
+    </div>
+    <div class="hud-stats">
+      <div class="hud-stat"><span class="hud-label">SCORE</span><span class="hud-num" id="score-value">0</span></div>
+      <div class="hud-stat"><span class="hud-label">BEST</span><span class="hud-num" id="best-value">0</span></div>
+    </div>
+  </header>
+
+  <section class="meters">
+    <div class="meter heat-meter">
+      <span class="meter-label">HEAT</span>
+      <div class="meter-track"><div class="meter-fill heat-fill" id="heat-fill"></div></div>
+      <span class="meter-mult" id="heat-mult">×1</span>
+    </div>
+    <div class="meter time-meter" id="time-wrap">
+      <span class="meter-label">TIME</span>
+      <div class="meter-track"><div class="meter-fill time-fill" id="time-fill"></div></div>
+      <span class="meter-mult" id="time-value">90s</span>
+    </div>
+  </section>
+
+  <main class="stage">
+    <div class="board-wrap">
+      <div id="board">
+        <svg id="path-svg" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true">
+          <polyline id="path-line" points="" fill="none"></polyline>
+        </svg>
+      </div>
+      <canvas id="fx"></canvas>
+    </div>
+
+    <div id="title-screen" class="overlay">
+      <div class="panel">
+        <h2 class="panel-title">LETTER<span>FORGE</span></h2>
+        <p class="panel-tag">Spell words. Stoke the fire. Beat the clock.</p>
+        <div class="howto">
+          <h3>THE TWIST</h3>
+          <p>Every word you forge <strong>stokes the HEAT</strong> — and heat is a score multiplier, up to <strong>×5</strong>. Chain words fast or the fire cools and your multiplier dies. Words of 6+ letters also throw a <strong>time ember: +3 seconds</strong> back on the clock.</p>
+          <h3>HOW TO PLAY</h3>
+          <p>1 · <strong>Click tiles</strong> to chain a word — each next tile must touch the last, diagonals count.<br>
+          2 · Hit <strong>FORGE</strong> (or Enter). Real words burst into embers, the tiles above fall, fresh letters rain in.<br>
+          3 · The golden <strong>★ tile is wild</strong> — it becomes any letter your word needs.<br>
+          4 · You have <strong>90 seconds</strong>. Letters carry points — Q and Z are worth 10.</p>
+          <h3>CONTROLS</h3>
+          <p>Mouse: click tiles · Enter: forge · Backspace: undo a letter · Esc: clear the chain</p>
+        </div>
+        <button id="start-btn" class="big-btn" type="button">▶ &nbsp;START FORGING</button>
+      </div>
+    </div>
+
+    <div id="end-screen" class="overlay" style="display:none">
+      <div class="panel">
+        <p class="panel-tag">THE FORGE COOLS…</p>
+        <h2 class="panel-title small">TIME!</h2>
+        <p class="end-rank-line">You ranked <strong id="end-rank">Ember Tender</strong></p>
+        <div id="end-stats" class="end-stats"></div>
+        <button id="again-btn" class="big-btn" type="button">↻ &nbsp;FORGE AGAIN</button>
+      </div>
+    </div>
+  </main>
+
+  <section id="forgebar">
+    <div class="chain-box">
+      <span id="chain-word" class="is-empty">— pick letters to spell a word —</span>
+      <span id="chain-points"></span>
+    </div>
+    <button id="forge-btn" type="button" disabled>🔥 FORGE</button>
+    <button id="clear-btn" type="button">CLEAR</button>
+  </section>
+
+  <p id="toast" class="toast toast-info"></p>
+  <p class="controls-hint">Click adjacent tiles to chain a word · Enter forges it · 6+ letters = +3s · keep the HEAT up for ×5</p>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
